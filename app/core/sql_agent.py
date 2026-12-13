@@ -23,6 +23,8 @@ prompt = PromptTemplate(
     - Always JOIN `customers` table when the question involves delivery rules, city, or customer tier.
     - `orders.delivery_days` is the actual number of days taken to deliver the order.
     - Always include `order_id`, `customer name`, `city`, `tier`, and `delivery_days` when listing orders.
+    - Use ONLY SELECT statements.
+    - For string filters like status or tier, always use LOWER(column) = 'lowercase_value' (e.g., LOWER(o.status) = 'delivered', LOWER(r.status) = 'pending') so case differences never return empty results.
 
     Database Schema:
     {schema}
