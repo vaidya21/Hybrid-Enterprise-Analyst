@@ -1,7 +1,16 @@
+import ssl
 from sqlalchemy import create_engine, inspect
 from app.config import settings
 
-engine = create_engine(settings.DATABASE_URL, pool_pre_ping=True)
+ssl_context = ssl.create_default_context()
+ssl_context.check_hostname = False
+ssl_context.verify_mode = ssl.CERT_NONE
+
+engine = create_engine(
+    settings.DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"ssl": ssl_context} if "tidbcloud" in settings.DATABASE_URL else {}
+)
 
 def get_db_schema_description() -> str:
     inspector = inspect(engine)
