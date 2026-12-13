@@ -6,61 +6,71 @@ DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS customers;
 
 CREATE TABLE customers (
-    customer_id INT PRIMARY KEY AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
-    tier ENUM('Standard', 'Silver', 'Gold') DEFAULT 'Standard',
-    city VARCHAR(50) NOT NULL,
+    customer_id INT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    city VARCHAR(60) NOT NULL,
+    tier ENUM('Standard', 'Silver', 'Gold') NOT NULL,
     joined_date DATE NOT NULL
 );
 
 CREATE TABLE orders (
-    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT PRIMARY KEY,
     customer_id INT NOT NULL,
-    product_category VARCHAR(50) NOT NULL,
-    order_amount DECIMAL(10, 2) NOT NULL,
-    order_status ENUM('Delivered', 'Cancelled', 'Returned', 'In-Transit') NOT NULL,
+    product_name VARCHAR(120) NOT NULL,
+    category ENUM('Electronics', 'Fashion', 'Home', 'Books') NOT NULL,
+    amount DECIMAL(10, 2) NOT NULL,
     order_date DATE NOT NULL,
-    delivery_days INT NOT NULL,
+    delivery_date DATE NULL,
+    status ENUM('Delivered', 'Shipped', 'Cancelled') NOT NULL,
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
 CREATE TABLE refund_requests (
-    ticket_id INT PRIMARY KEY AUTO_INCREMENT,
+    refund_id INT PRIMARY KEY,
     order_id INT NOT NULL,
-    reason VARCHAR(150) NOT NULL,
-    requested_amount DECIMAL(10, 2) NOT NULL,
-    status ENUM('Pending', 'Approved', 'Rejected') DEFAULT 'Pending',
-    days_since_delivery INT NOT NULL,
+    request_date DATE NOT NULL,
+    reason VARCHAR(255) NOT NULL,
+    is_opened BOOLEAN NOT NULL,
+    is_defective BOOLEAN NOT NULL,
+    status ENUM('Pending', 'Approved', 'Rejected') NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
 
-INSERT INTO customers (name, tier, city, joined_date) VALUES
-('Aarav Sharma', 'Gold', 'Mumbai', '2025-02-15'),
-('Priya Verma', 'Standard', 'Gorakhpur', '2026-01-10'),
-('Rohan Gupta', 'Silver', 'Bengaluru', '2025-08-22'),
-('Sneha Nair', 'Gold', 'Delhi', '2024-11-05'),
-('Vikram Singh', 'Standard', 'Lucknow', '2026-03-12'),
-('Ananya Mishra', 'Silver', 'Pune', '2025-06-18'),
-('Kabir Khan', 'Standard', 'Varanasi', '2026-04-01'),
-('Meera Joshi', 'Gold', 'Hyderabad', '2025-01-29');
+-- 18 Customers
+INSERT INTO customers VALUES
+(1, 'Aarav Sharma', 'aarav.sharma@example.in', 'Bengaluru', 'Gold', '2024-02-15'),
+(2, 'Priya Verma', 'priya.verma@example.in', 'Delhi', 'Silver', '2024-06-10'),
+(3, 'Rohan Gupta', 'rohan.gupta@example.in', 'Mumbai', 'Standard', '2025-01-20'),
+(4, 'Ananya Iyer', 'ananya.iyer@example.in', 'Chennai', 'Gold', '2023-11-05'),
+(5, 'Vikram Singh', 'vikram.singh@example.in', 'Lucknow', 'Standard', '2025-05-12'),
+(6, 'Sneha Reddy', 'sneha.reddy@example.in', 'Hyderabad', 'Silver', '2024-09-18'),
+(7, 'Kabir Malhotra', 'kabir.m@example.in', 'Pune', 'Gold', '2024-01-08'),
+(8, 'Neha Joshi', 'neha.joshi@example.in', 'Jaipur', 'Standard', '2025-03-22'),
+(9, 'Aditya Nair', 'aditya.nair@example.in', 'Kochi', 'Silver', '2024-07-30'),
+(10, 'Kavya Menon', 'kavya.menon@example.in', 'Bengaluru', 'Gold', '2023-09-14'),
+(11, 'Siddharth Patel', 'sid.patel@example.in', 'Ahmedabad', 'Standard', '2025-02-11'),
+(12, 'Meera Kulkarni', 'meera.k@example.in', 'Pune', 'Silver', '2024-04-25'),
+(13, 'Arjun Das', 'arjun.das@example.in', 'Kolkata', 'Gold', '2024-03-03'),
+(14, 'Pooja Agarwal', 'pooja.a@example.in', 'Gorakhpur', 'Standard', '2025-06-01'),
+(15, 'Rahul Tiwari', 'rahul.tiwari@example.in', 'Varanasi', 'Silver', '2024-08-19'),
+(16, 'Divya Bansal', 'divya.bansal@example.in', 'Chandigarh', 'Gold', '2024-05-27'),
+(17, 'Karan Kapoor', 'karan.kapoor@example.in', 'Delhi', 'Standard', '2025-04-14'),
+(18, 'Riya Chatterjee', 'riya.c@example.in', 'Kolkata', 'Silver', '2024-10-09');
 
-INSERT INTO orders (customer_id, product_category, order_amount, order_status, order_date, delivery_days) VALUES
-(1, 'Electronics', 45000.00, 'Delivered', '2026-11-20', 2),
-(2, 'Fashion', 2400.00, 'Delivered', '2026-11-25', 8),
-(3, 'Home Appliances', 12500.00, 'Delivered', '2026-11-28', 4),
-(4, 'Electronics', 62000.00, 'Delivered', '2026-11-15', 3),
-(5, 'Electronics', 18000.00, 'Delivered', '2026-11-22', 7),
-(6, 'Fashion', 3200.00, 'Cancelled', '2026-12-01', 0),
-(7, 'Books', 950.00, 'Delivered', '2026-11-29', 9),
-(8, 'Electronics', 29000.00, 'Delivered', '2026-12-02', 2),
-(2, 'Electronics', 15000.00, 'Delivered', '2026-11-18', 6),
-(5, 'Fashion', 4100.00, 'Returned', '2026-11-10', 5);
-
-INSERT INTO refund_requests (order_id, reason, requested_amount, status, days_since_delivery) VALUES
-(1, 'Defective display panel', 45000.00, 'Pending', 12),
-(2, 'Size mismatch', 2400.00, 'Pending', 11),
-(3, 'Damaged packaging on arrival', 12500.00, 'Approved', 5),
-(4, 'Changed mind - box opened', 62000.00, 'Pending', 18),
-(5, 'Battery draining fast - box opened', 18000.00, 'Pending', 9),
-(7, 'Wrong edition delivered', 950.00, 'Pending', 4),
-(9, 'No longer needed', 15000.00, 'Pending', 14);
+-- 25 Orders
+INSERT INTO orders VALUES
+(101, 1, 'Noise-Cancelling Headphones', 'Electronics', 14999.00, '2026-08-01', '2026-08-03', 'Delivered'),
+(102, 2, 'Cotton Kurta Set', 'Fashion', 2499.00, '2026-08-02', '2026-08-08', 'Delivered'),
+(103, 3, 'Mechanical Keyboard', 'Electronics', 5499.00, '2026-08-03', '2026-08-11', 'Delivered'),
+(104, 4, 'Espresso Coffee Maker', 'Home', 18500.00, '2026-08-04', '2026-08-06', 'Delivered'),
+(105, 5, 'System Design Handbook', 'Books', 1299.00, '2026-08-05', '2026-08-10', 'Delivered'),
+(106, 6, 'Smart Fitness Band', 'Electronics', 3999.00, '2026-08-06', '2026-08-13', 'Delivered'),
+(107, 7, 'Ergonomic Office Chair', 'Home', 12999.00, '2026-08-07', '2026-08-09', 'Delivered'),
+(108, 8, 'Running Shoes', 'Fashion', 3499.00, '2026-08-08', '2026-08-15', 'Delivered'),
+(109, 9, '4K Webcam Pro', 'Electronics', 7999.00, '2026-08-09', '2026-08-13', 'Delivered'),
+(110, 10, 'Air Purifier Max', 'Home', 16499.00, '2026-08-10', '2026-08-14', 'Delivered'),
+(111, 11, 'Python Data Science Book', 'Books', 899.00, '2026-08-11', '2026-08-16', 'Delivered'),
+(112, 12, 'Ceramic Dinner Set', 'Home', 4299.00, '2026-08-12', '2026-08-17', 'Delivered'),
+(113, 13, 'Wireless Earbuds ANC', 'Electronics', 6999.00, '2026-08-13', '2026-08-15', 'Delivered'),
+(114, 14, '
