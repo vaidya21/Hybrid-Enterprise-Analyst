@@ -1,7 +1,7 @@
 import os
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings.fastembed import FastEmbedEmbeddings
 from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
@@ -13,7 +13,7 @@ CHROMA_DIR = settings.CHROMA_PERSIST_DIR
 CORE_DOCS = {"Return_and_Refund_Policy.pdf", "Shipping_SLA_Policy.pdf"}
 
 # 1. Embeddings & Vector Store
-embeddings = HuggingFaceEmbeddings(model_name=settings.EMBEDDING_MODEL)
+embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
 
 vectorstore = Chroma(
     collection_name="shoppulse_policies",
