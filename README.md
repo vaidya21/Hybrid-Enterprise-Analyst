@@ -6,7 +6,7 @@ An end-to-end **Hybrid AI Data & Policy Analyst** built with **FastAPI, MySQL (T
 
 ## 🌐 Live Demo
 
-* **Interactive Streamlit App:** 👉 **[Launch ShopPulse AI Analyst](https://your-streamlit-app-link.streamlit.app)**
+* **Interactive Streamlit App:** 👉 **[Launch ShopPulse AI Analyst](https://hybrid-enterprise-analyst.streamlit.app)**
 * **FastAPI Backend Health / Docs:** 👉 **[API Swagger Docs](https://hybrid-enterprise-analyst.onrender.com/docs)**
 
 > **Note:** The FastAPI backend is hosted on Render's free tier, so the very first request after inactivity may take **\~30–40 seconds** to wake up the server. Subsequent queries execute in \~1–4 seconds.
